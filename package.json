@@ -1,0 +1,46 @@
+{
+  "name": "lingonest",
+  "private": true,
+  "scripts": {
+    "predev": "npm run db:start",
+    "dev": "next dev -H 127.0.0.1 -p 3078",
+    "prestudio": "npm run db:start",
+    "studio": "prisma studio --hostname 127.0.0.1 --port 5555",
+    "build": "next build",
+    "start": "node scripts/start.cjs",
+    "check": "tsc --noEmit",
+    "test": "node tests/smoke.cjs",
+    "test:stats": "node tests/statistics.cjs",
+    "db:start": "powershell.exe -NoProfile -File scripts/database.ps1",
+    "db:stop": "powershell.exe -NoProfile -File scripts/database.ps1 -Stop",
+    "db:deploy": "prisma migrate deploy",
+    "test:accounts": "node tests/accounts.cjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "@prisma/client": "^6.19.3",
+    "@radix-ui/react-slot": "^1.5.6",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lenis": "^1.3.32",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "next-auth": "^5.0.0-beta.32",
+    "prisma": "^6.19.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "version": "1.0.0"
+}

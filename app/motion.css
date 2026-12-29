@@ -1,0 +1,286 @@
+/* Nonessential motion is opt-in. Native scroll and feedback remain usable without it. */
+.confetti {
+  display: none;
+}
+.feedback {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--base);
+}
+.practice .choice > b {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--brand);
+}
+.practice .choice.good > b {
+  background: #087c58;
+  color: white;
+}
+.practice .choice.bad > b {
+  background: #be3456;
+  color: white;
+}
+@keyframes nest-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes nest-lift {
+  from {
+    opacity: 0.4;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes nest-pop {
+  0% {
+    opacity: 0.2;
+    scale: 0.65;
+    rotate: -9deg;
+  }
+  55% {
+    opacity: 1;
+    scale: 1.12;
+    rotate: 5deg;
+  }
+  80% {
+    scale: 0.96;
+    rotate: -2deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes nest-shake {
+  20%,
+  60% {
+    translate: -4px 0;
+  }
+  40% {
+    translate: 4px 0;
+  }
+  80% {
+    translate: 2px 0;
+  }
+}
+@keyframes nest-win {
+  45% {
+    scale: 1.018;
+    box-shadow: 0 0 0 5px #0abc8420;
+  }
+}
+@keyframes nest-particle {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    transform: translate(var(--dx), var(--dy)) rotate(185deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), calc(var(--dy) + 40px)) rotate(340deg);
+    opacity: 0;
+  }
+}
+@keyframes nest-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes nest-grow {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes nest-nod {
+  40% {
+    rotate: -8deg;
+  }
+  75% {
+    rotate: 4deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  summary,
+  button svg,
+  button [data-slot="card"],
+  .choice,
+  .entry,
+  .navitem {
+    transition-property:
+      color, background-color, box-shadow, border-color, scale, translate,
+      rotate;
+    transition-duration: 170ms;
+    transition-timing-function: ease-out;
+  }
+  button:enabled:active,
+  summary:active {
+    scale: 0.97;
+  }
+  button:enabled:active svg {
+    scale: 0.88;
+  }
+  @media (hover: hover) {
+    button:enabled:hover [data-slot="card"] {
+      translate: 0 -4px;
+      box-shadow: 0 9px 20px #214f9615;
+    }
+    button:enabled:hover [data-slot="card"] span svg {
+      rotate: -8deg;
+      scale: 1.1;
+    }
+    button[data-slot="button"]:enabled:hover {
+      translate: 0 -2px;
+    }
+    button:enabled:hover .lucide-arrow-right,
+    button:enabled:hover .lucide-chevron-right {
+      translate: 3px 0;
+    }
+    .choice:enabled:hover {
+      background-color: var(--soft);
+    }
+    .navitem:hover svg {
+      scale: 1.1;
+    }
+  }
+  .auth-box,
+  .wordmark,
+  .intro,
+  .reader,
+  .campus,
+  aside,
+  header,
+  nav,
+  .hero,
+  main h1,
+  main > .stack,
+  .practice .choice:not(:disabled),
+  .exam-question,
+  details[open] > :not(summary),
+  dialog[open],
+  .feedback,
+  [role="alert"] {
+    animation: nest-in 0.32s cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
+  }
+  .campus,
+  .reader {
+    animation-duration: 0.65s;
+  }
+  .intro,
+  .hero,
+  .auth-box {
+    animation-delay: 65ms;
+  }
+  .auth-box h1,
+  .exam-question,
+  .practice .choice:not(:disabled) {
+    animation-duration: 0.18s;
+  }
+  .practice .choice:nth-of-type(2) {
+    animation-delay: 35ms;
+  }
+  .practice .choice:nth-of-type(3) {
+    animation-delay: 70ms;
+  }
+  .navitem.chosen svg,
+  .cap,
+  .reward {
+    animation: nest-pop 0.46s ease-out both;
+  }
+  .coach {
+    animation: nest-nod 0.48s ease-out;
+  }
+  .choice.win,
+  .choice.chosen,
+  button[aria-pressed="true"] > span {
+    animation: nest-win 0.32s ease-out;
+  }
+  .practice .choice.bad {
+    animation: nest-shake 0.32s ease-in-out;
+  }
+  .feedback {
+    animation-delay: 70ms;
+  }
+  .score-line {
+    stroke-dasharray: 1;
+    animation: nest-draw 0.75s ease-out;
+  }
+  progress::-webkit-progress-value {
+    transition: width 0.38s ease-out;
+  }
+  .hero progress,
+  .practice progress {
+    transform-origin: left;
+    animation: nest-grow 0.38s ease-out;
+  }
+  .confetti {
+    display: block;
+    position: absolute;
+    inset: 50% auto auto 50%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .confetti i {
+    position: absolute;
+    width: 6px;
+    height: 10px;
+    border-radius: 2px;
+    animation: nest-particle 0.76s var(--delay) ease-out both;
+  }
+  .confetti i:nth-child(odd) {
+    height: 6px;
+    border-radius: 50%;
+  }
+  .choice .confetti {
+    left: -26px;
+  }
+  .choice .confetti i {
+    width: 5px;
+  }
+  .practice .panel {
+    overflow: clip;
+  }
+  @supports (animation-timeline: view()) {
+    main [data-slot="card"],
+    main section.panel:not(.exam-question, .practice .panel),
+    main details.panel {
+      animation: nest-lift linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 25%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

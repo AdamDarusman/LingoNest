@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="165 13 290 300"><defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#429aff"/><stop offset="1" stop-color="#1858cf"/></linearGradient></defs><path d="M222 123C222 1 398 1 398 123" stroke="#143369" fill="none" stroke-width="19"/>
+<path fill="url(#blue)" d="M205 75Q203 52 220 63L258 83Q312 62 360 83Q418 42 414 82L405 132C447 268 382 289 311 289S179 265 212 134Z"/>
+<ellipse fill="#e1f6ff" cx="311" cy="221" rx="74" ry="64"/>
+<g fill="white"><circle cx="264" cy="148" r="56"/><circle cx="356" cy="148" r="56"/></g>
+<g fill="#13294e"><ellipse cx="270" cy="153" rx="23" ry="29"/><ellipse cx="350" cy="153" rx="23" ry="29"/></g>
+<g fill="white"><circle cx="277" cy="143" r="8"/><circle cx="357" cy="143" r="8"/></g>
+<path fill="#ffae25" d="M292 177Q310 157 328 177L310 197Z"/>
+<path stroke="#ffaaa4" stroke-width="9" stroke-linecap="round" d="M231 181h14m128 0h14"/>
+<g fill="#193b7d" stroke="#31569b" stroke-width="7"><rect x="183" y="116" width="33" height="72" rx="16"/><rect x="405" y="116" width="33" height="72" rx="16"/></g>
+<g fill="#ffad20"><ellipse cx="251" cy="286" rx="30" ry="15"/><ellipse cx="370" cy="286" rx="30" ry="15"/></g>
+<path d="M202 196Q268 187 310 219Q365 184 419 196L398 270H220Z" fill="#fff" stroke="#b9daf9" stroke-width="6"/>
+<path d="M196 201L310 226L424 201L403 277L310 298L216 277Z" fill="#244bb8"/><path d="M310 226v70" stroke="#153088" stroke-width="7"/>
+<g fill="#2079ed"><ellipse cx="210" cy="236" rx="32" ry="21" transform="rotate(30 210 236)"/><ellipse cx="410" cy="236" rx="32" ry="21" transform="rotate(-30 410 236)"/></g>
+</svg>
